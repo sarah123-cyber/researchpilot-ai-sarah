@@ -2,6 +2,7 @@
 import os
 import streamlit as st
 import pandas as pd
+from streamlit_mic_recorder import speech_to_text
 
 from research_engine import run_research
 
