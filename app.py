@@ -1,8 +1,10 @@
 
 import os
+import json
 import streamlit as st
 import pandas as pd
-from streamlit_mic_recorder import speech_to_text
+import streamlit.components.v1 as components
+
 
 from research_engine import run_research
 
@@ -131,23 +133,27 @@ if run_button:
             report = result["final_report"]
 
             st.markdown(report)
-            import streamlit.components.v1 as components
 
-if st.button("🔊 Listen to Sarah"):
-    spoken_report = report.replace("'", "\\'").replace("\n", " ")
-    components.html(
-        f"""
-        <script>
-        const text = '{spoken_report}';
-        const speech = new SpeechSynthesisUtterance(text);
-        speech.lang = 'en-US';
-        speech.rate = 1;
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(speech);
-        </script>
-        """,
-        height=60
-    )
+            components.html(
+                f"""
+                <button id="speakSarah">🔊 Listen to Sarah</button>
+                <button id="stopSarah">⏹️ Stop speaking</button>
+                <script>
+                const text = {json.dumps(report)};
+                document.getElementById("speakSarah").onclick = () => {{
+                    window.speechSynthesis.cancel();
+                    const speech = new SpeechSynthesisUtterance(text);
+                    speech.lang = "en-US";
+                    speech.rate = 1;
+                    window.speechSynthesis.speak(speech);
+                }};
+                document.getElementById("stopSarah").onclick = () => {{
+                    window.speechSynthesis.cancel();
+                }};
+                </script>
+                """,
+                height=70
+            )
 
             st.download_button(
                 "Download Research Report",
