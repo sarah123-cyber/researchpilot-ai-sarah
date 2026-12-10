@@ -138,23 +138,51 @@ if run_button:
 
             components.html(
                 f"""
-                <button id="speakSarah">🔊 Listen to Sarah</button>
-                <button id="stopSarah">⏹️ Stop speaking</button>
+                <div style="padding:10px;">
+                    <button id="speakSarah"
+                        style="padding:12px 20px; font-size:16px; cursor:pointer;">
+                        🔊 Listen to Sarah
+                    </button>
+                    <button id="stopSarah"
+                        style="padding:12px 20px; font-size:16px; cursor:pointer;">
+                        ⏹️ Stop speaking
+                    </button>
+                    <p id="speechStatus">Sarah is ready to speak.</p>
+                </div>
+
                 <script>
                 const text = {json.dumps(report)};
-                document.getElementById("speakSarah").onclick = () => {{
+
+                const speakButton = document.getElementById("speakSarah");
+                const stopButton = document.getElementById("stopSarah");
+                const status = document.getElementById("speechStatus");
+
+                speakButton.onclick = function() {{
+                    if (!("speechSynthesis" in window)) {{
+                        status.textContent = "Speech is not supported by this browser.";
+                        return;
+                    }}
+
                     window.speechSynthesis.cancel();
+
                     const speech = new SpeechSynthesisUtterance(text);
                     speech.lang = "en-US";
                     speech.rate = 1;
+
+                    speech.onstart = () => status.textContent = "Sarah is speaking...";
+                    speech.onend = () => status.textContent = "Sarah has finished speaking.";
+                    speech.onerror = (event) => status.textContent = "Speech error: " + event.error;
+
                     window.speechSynthesis.speak(speech);
                 }};
-                document.getElementById("stopSarah").onclick = () => {{
+
+                stopButton.onclick = function() {{
                     window.speechSynthesis.cancel();
+                    status.textContent = "Speaking stopped.";
                 }};
                 </script>
                 """,
-                height=70
+                height=130,
             )
 
             st.download_button(
