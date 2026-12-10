@@ -4,6 +4,8 @@ import json
 import streamlit as st
 import pandas as pd
 import streamlit.components.v1 as components
+from streamlit_mic_recorder import speech_to_text
+
 
 
 from research_engine import run_research
