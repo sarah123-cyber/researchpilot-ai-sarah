@@ -169,7 +169,7 @@ if run_button:
             )
 
             
-             st.download_button(
+            st.download_button(
                 "Download Research Report",
                 data=report,
                 file_name="researchpilot_report.md",
