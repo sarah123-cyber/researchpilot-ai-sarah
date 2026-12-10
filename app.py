@@ -60,6 +60,16 @@ research_question = st.text_area(
     placeholder="Example: Analyze the electric vehicle market in India.",
     height=120
 )
+voice_question = speech_to_text(
+    language="en",
+    start_prompt="🎤 Start speaking",
+    stop_prompt="⏹️ Stop recording",
+    key="research_voice_input"
+)
+
+if voice_question:
+    research_question = voice_question
+    st.success("Voice question captured!")
 
 run_button = st.button(
     "Start Autonomous Research",
