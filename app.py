@@ -135,7 +135,7 @@ if run_button:
             report = result["final_report"]
 
             st.markdown(report)
-        st.components.v1.html(
+            st.components.v1.html(
                 """
                 <button id="testVoice" style="padding:14px;font-size:16px;">
                     🔊 Test Sarah's Voice
