@@ -131,6 +131,23 @@ if run_button:
             report = result["final_report"]
 
             st.markdown(report)
+            import streamlit.components.v1 as components
+
+if st.button("🔊 Listen to Sarah"):
+    spoken_report = report.replace("'", "\\'").replace("\n", " ")
+    components.html(
+        f"""
+        <script>
+        const text = '{spoken_report}';
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'en-US';
+        speech.rate = 1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+        </script>
+        """,
+        height=60
+    )
 
             st.download_button(
                 "Download Research Report",
