@@ -135,34 +135,41 @@ if run_button:
             report = result["final_report"]
 
             st.markdown(report)
-
-            st.components.v1.html(
-                f"""
-                <button onclick="speakReport()"
-                    style="padding:14px; font-size:16px;">
-                    🔊 Listen to Sarah
+        st.components.v1.html(
+                """
+                <button id="testVoice" style="padding:14px;font-size:16px;">
+                    🔊 Test Sarah's Voice
                 </button>
-
-                <button onclick="window.speechSynthesis.cancel()"
-                    style="padding:14px; font-size:16px;">
-                    ⏹️ Stop Sarah
-                </button>
+                <p id="voiceStatus">Ready to test.</p>
 
                 <script>
-                function speakReport() {{
-                    const text = {json.dumps(report)};
-                    const speech = new SpeechSynthesisUtterance(text);
+                const button = document.getElementById("testVoice");
+                const status = document.getElementById("voiceStatus");
+
+                button.addEventListener("click", function() {
+                    if (!window.speechSynthesis) {
+                        status.innerText = "Speech is not supported.";
+                        return;
+                    }
+
+                    const speech = new SpeechSynthesisUtterance(
+                        "Hello! I am Sarah, your AI research assistant. I am ready to help you."
+                    );
+
                     speech.lang = "en-US";
-                    speech.rate = 1;
+                    speech.onstart = () => status.innerText = "Sarah is speaking!";
+                    speech.onerror = (e) => status.innerText = "Error: " + e.error;
+
                     window.speechSynthesis.cancel();
                     window.speechSynthesis.speak(speech);
-                }}
+                });
                 </script>
                 """,
-                height=90
+                height=110
             )
 
-            st.download_button(
+            
+             st.download_button(
                 "Download Research Report",
                 data=report,
                 file_name="researchpilot_report.md",
