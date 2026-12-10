@@ -1,0 +1,8 @@
+streamlit
+langgraph
+langchain
+langchain-core
+google-genai
+tavily-python
+pydantic
+pandas
