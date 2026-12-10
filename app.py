@@ -156,7 +156,17 @@ if run_button:
                         "Hello! I am Sarah, your AI research assistant. I am ready to help you."
                     );
 
-                    speech.lang = "en-US";
+                    const voices = window.speechSynthesis.getVoices();
+
+const femaleVoice = voices.find(voice =>
+    /female|samantha|zira|jenny|aria|susan|karen/i.test(voice.name)
+);
+
+if (femaleVoice) {
+    speech.voice = femaleVoice;
+}
+
+speech.lang = "en-US";
                     speech.onstart = () => status.innerText = "Sarah is speaking!";
                     speech.onerror = (e) => status.innerText = "Error: " + e.error;
 
