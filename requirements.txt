@@ -6,3 +6,4 @@ google-genai
 tavily-python
 pydantic
 pandas
+streamlit-mic-recorder
